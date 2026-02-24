@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coreline AI Studio | Coreline IT Solution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Gradients */
+        .bg-glow {
+            position: fixed;
+            top: -10%;
+            right: -10%;
+            width: 40%;
+            height: 60%;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        header {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .brand h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .brand p {
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            flex-grow: 1;
+        }
+
+        .control-panel {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            height: fit-content;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        textarea {
+            width: 100%;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            color: white;
+            font-size: 1rem;
+            resize: none;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .file-upload {
+            position: relative;
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .slider-group input {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-generate {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-generate:disabled {
+            background: #475569;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .preview-area {
+            background: #0f172a;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            min-height: 512px;
+        }
+
+        #resultImage {
+            max-width: 100%;
+            max-height: 100%;
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .placeholder-text {
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .loader {
+            display: none;
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .file-name {
+            font-size: 0.8rem;
+            color: var(--primary);
+            margin-top: 5px;
+            display: none;
+        }
+
+        .btn-download {
+            display: none;
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+            z-index: 10;
+        }
+
+        .btn-download:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .preview-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-glow"></div>
+    <header>
+        <div class="brand">
+            <h1>Coreline AI Studio</h1>
+            <p>CORLINE IT SOLUTION</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="control-panel">
+            <div class="input-group">
+                <label>Dream Prompt</label>
+                <textarea id="prompt" rows="4" placeholder="Describe what you want to see..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Reference Image (Optional)</label>
+                <div class="file-upload">
+                    <span id="uploadText">Drop image here or click</span>
+                    <span id="fileName" class="file-name"></span>
+                    <input type="file" id="imageInput" accept="image/*">
+                </div>
+            </div>
+
+            <div class="slider-group">
+                <label>Creativity Strength: <span id="strengthValue">0.55</span></label>
+                <input type="range" id="strength" min="0.1" max="1.0" step="0.05" value="0.55">
+            </div>
+
+            <button id="generateBtn" class="btn-generate">GENERATE MASTERPIECE</button>
+        </div>
+
+        <div class="preview-container">
+            <div class="preview-area">
+                <div id="loader" class="loader"></div>
+                <div id="placeholder" class="placeholder-text">
+                    <p>Your creation will appear here</p>
+                    <p style="font-size: 0.8rem; margin-top: 10px;">Models load into VRAM on first run</p>
+                </div>
+                <img id="resultImage" src="" alt="AI Result">
+            </div>
+            <a id="downloadBtn" class="btn-download" download="coreline_ai_art.png">DOWNLOAD IMAGE</a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Coreline IT Solution | Professional AI Visualization Engine
+    </footer>
+
+    <script>
+        const generateBtn = document.getElementById('generateBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const promptInput = document.getElementById('prompt');
+        const imageInput = document.getElementById('imageInput');
+        const strengthInput = document.getElementById('strength');
+        const strengthValue = document.getElementById('strengthValue');
+        const resultImage = document.getElementById('resultImage');
+        const loader = document.getElementById('loader');
+        const placeholder = document.getElementById('placeholder');
+        const uploadText = document.getElementById('uploadText');
+        const fileName = document.getElementById('fileName');
+
+        strengthInput.oninput = () => strengthValue.textContent = strengthInput.value;
+
+        imageInput.onchange = () => {
+            if (imageInput.files[0]) {
+                uploadText.style.display = 'none';
+                fileName.textContent = imageInput.files[0].name;
+                fileName.style.display = 'block';
+            }
+        };
+
+        generateBtn.onclick = async () => {
+            const prompt = promptInput.value.trim();
+            if (!prompt) {
+                alert("Please enter a prompt!");
+                return;
+            }
+
+            // UI State
+            generateBtn.disabled = true;
+            generateBtn.textContent = "GENERATING AI MAGIC...";
+            loader.style.display = 'block';
+            placeholder.style.display = 'none';
+            resultImage.style.display = 'none';
+            downloadBtn.style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('prompt', prompt);
+            formData.append('strength', strengthInput.value);
+            if (imageInput.files[0]) {
+                formData.append('image', imageInput.files[0]);
+            }
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    resultImage.src = data.image;
+                    resultImage.style.display = 'block';
+
+                    // Setup download button
+                    downloadBtn.href = data.image;
+                    downloadBtn.download = data.filename;
+                    downloadBtn.style.display = 'inline-block';
+                } else {
+                    alert("Error: " + data.error);
+                    placeholder.style.display = 'block';
+                }
+            } catch (error) {
+                alert("Server Connection Failed!");
+                placeholder.style.display = 'block';
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.textContent = "GENERATE MASTERPIECE";
+                loader.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+
+</html>

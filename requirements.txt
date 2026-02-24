@@ -1,0 +1,11 @@
+flask
+flask-cors
+torch
+torchvision
+torchaudio
+diffusers
+transformers
+accelerate
+pillow
+customtkinter
+python-dotenv
